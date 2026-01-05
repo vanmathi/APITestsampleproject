@@ -1,0 +1,24 @@
+{
+  "name": "apitestsampleproject",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test1": "npx playwright test tests/TS_01_GetRequest.test.ts --headed",
+    "all-tests": "npx playwright test",
+    "test2": "npx playwright test tests/TS_02_PostRequest.test.ts --headed",
+    "test3": "npx playwright test tests/TS_03_PutRequest.test.ts --headed",
+    "test4": "npx playwright test tests/TS_04_PatchRequest.test.ts --headed",
+    "test5" : "npx playwright test tests/TS_05_DeleteRequest.test.ts --headed"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^25.0.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
