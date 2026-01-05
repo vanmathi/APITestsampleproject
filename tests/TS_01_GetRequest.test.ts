@@ -1,5 +1,6 @@
 import { test, expect, request, describe } from "@playwright/test";
 import { validId, invalidId } from "./Util/const";
+import {firstBookingId,fetchFirstBookingId } from "./Util/Bookingid";
 
 let response;
 
@@ -14,14 +15,14 @@ describe("get request check", () => {
     });
 
     test("Check get response for valid booking id", async ({ request }) => {
-      response = await request.get(`/booking/${validId}`);
+      response = await request.get(`/booking/${firstBookingId}`);
       console.log(await response.json());
       expect(response.status()).toBe(200);
       expect(response.ok()).toBeTruthy(); // response.ok() will return true or false
     });
 
     test("Validate booking response body structure and data types", async ({ request }) => {
-      const response = await request.get(`/booking/${validId}`);
+      const response = await request.get(`/booking/${firstBookingId}`);
       //This will fail when booking id is invalid so always check whether booking id is present before running script
       expect(response.status()).toBe(200);
 
